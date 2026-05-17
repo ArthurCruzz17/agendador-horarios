@@ -1,36 +1,49 @@
-# Agendador de Horários (API REST)
+# Agendador de Horarios (API REST)
 
-Sistema de gestão de agendamentos desenvolvido com **Java 21** e **Spring Boot**. O diferencial do projeto é a implementação de lógica para **prevenção de conflitos de horários**, garantindo que um profissional não tenha dois atendimentos no mesmo slot.
+API REST para gestao de agendamentos com Java 21 e Spring Boot, incluindo validacao de conflito de horarios.
 
----
+## Stack
 
-## Funcionalidades
-- **CRUD Completo:** Cadastro, leitura, atualização e exclusão de agendamentos.
-- **Validação de Slots:** Bloqueio automático de horários já preenchidos.
-- **Filtro Diário:** Consulta de todos os compromissos por data específica.
-- **Persistência Local:** Banco de dados H2 (em memória) para facilitar testes.
+Java 21, Spring Boot (Web MVC + Data JPA), Hibernate, H2 e Maven Wrapper.
 
-## Tecnologias
-- **Java 21 (LTS)** & **Spring Boot**
-- **Spring Data JPA** & **Hibernate**
-- **H2 Database**
-- **Lombok** & **Maven**
+## Executar
 
-## Como Executar
-1. Clone o repositório.
-2. No terminal, execute: `./mvnw spring-boot:run`
-3. Acesse o console do banco em: `http://localhost:8080/h2-console`
+```bash
+./mvnw spring-boot:run
+```
 
-## 🧪 Testes (Postman)
+Windows:
 
-### Criar Agendamento (POST)
-- **Endpoint:** `http://localhost:8080/agendamentos`
-- **JSON:**
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+- API: `http://localhost:8080`
+- H2 Console: `http://localhost:8080/h2-console`
+
+## Endpoints
+
+Base URL: `http://localhost:8080/agendamentos`
+
+- `POST /agendamentos`
+- `GET /agendamentos?data=2026-04-10`
+- `PUT /agendamentos?cliente=Arthur%20Cruz&dataHoraAgendamento=2026-04-10T14:00:00`
+- `DELETE /agendamentos?cliente=Arthur%20Cruz&dataHoraAgendamento=2026-04-10T14:00:00`
+
+Exemplo de body:
+
 ```json
 {
   "servico": "Corte",
-  "profissional": "João",
+  "profissional": "Joao",
   "dataHoraAgendamento": "2026-04-10T14:00:00",
   "cliente": "Arthur Cruz",
   "telefone": "11999999999"
 }
+```
+
+## Regra de conflito (atual)
+
+No estado atual, a validacao considera `servico` e janela de 1 minuto.
+
+
